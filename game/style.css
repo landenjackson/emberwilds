@@ -1,0 +1,15 @@
+/* EMBERWILDS page shell: the whole game draws itself on one canvas. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #14100c;
+  overflow: hidden;
+}
+#game {
+  display: block;
+  margin: 0 auto;
+  image-rendering: auto;
+  cursor: crosshair;
+  outline: none;
+}
