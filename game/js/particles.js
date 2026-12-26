@@ -9,6 +9,7 @@ export class Particles {
   }
 
   burst(x, y, n, color, speed) {
+    if (g && g.lite) n = Math.ceil(n / 2);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
       const v = speed * (0.3 + Math.random() * 0.7);
@@ -74,8 +75,11 @@ export class Particles {
       u.y += u.vy * dt;
     }
     // ambient drift: ash in most biomes, snow in the frost
+    const lite = g.lite === true;
+    const cap = lite ? 16 : 40;
+    const rate = lite ? 8 : 20;
     const biome = g.world.biomeTileAtPx(g.camera.x, g.camera.y);
-    if (this.ambient.length < 40 && Math.random() < dt * 20) {
+    if (this.ambient.length < cap && Math.random() < dt * rate) {
       const cam = g.camera;
       this.ambient.push({
         x: cam.offsetX + Math.random() * 1300,

@@ -6,6 +6,7 @@ export class Input {
     this.pressedKeys = new Set();
     this.mouse = { x: 640, y: 360, down: false, rdown: false };
     this.pressedMouse = new Set();
+    this.joy = null; // touch joystick vector, set by js/touch.js
     this.canvas = canvas;
 
     window.addEventListener('keydown', (e) => {
@@ -37,8 +38,9 @@ export class Input {
 
   down(code) { return this.keys.has(code); }
 
-  /** Movement axes from WASD or arrows, normalised. */
+  /** Movement axes from WASD, arrows, or the touch joystick, normalised. */
   moveAxis() {
+    if (this.joy) return { x: this.joy.x, y: this.joy.y, mag: this.joy.mag };
     let dx = 0, dy = 0;
     if (this.down('KeyW') || this.down('ArrowUp')) dy -= 1;
     if (this.down('KeyS') || this.down('ArrowDown')) dy += 1;

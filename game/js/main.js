@@ -21,6 +21,7 @@ import { Hud } from './hud.js';
 import { findInteraction, interactionPrompt, doInteraction, drawScenery } from './scenery.js';
 import { drawTitle, drawPause, drawHelp, drawQuestLog, drawSatchel, drawVictory } from './screens.js';
 import { saveGame, hasSave, loadGame, restAtCampfire } from './save.js';
+import { isTouchDevice, installTouch } from './touch.js';
 import { mulberry32, dist } from './rng.js';
 
 const canvas = document.getElementById('game');
@@ -99,6 +100,12 @@ function update(dt) {
 
   const input = g.input;
   const inPlay = g.state === 'play';
+
+  // Touch devices get a lighter render load (halved particles) and the touch UI.
+  if (g.lite === undefined) {
+    g.lite = isTouchDevice();
+    if (g.lite) installTouch(input, canvas);
+  }
 
   if (inPlay) {
     updatePlayer(g, dt);

@@ -6,10 +6,48 @@ html, body {
   background: #14100c;
   overflow: hidden;
 }
+/* letterbox the fixed-resolution canvas to any screen (phones included) */
 #game {
   display: block;
-  margin: 0 auto;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
   image-rendering: auto;
   cursor: crosshair;
   outline: none;
+  touch-action: none;
+}
+
+/* ---- touch UI (shown only on touch devices, via js/touch.js) ---- */
+#touch-ui { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#touch-stick {
+  display: none; position: fixed; width: 140px; height: 140px; border-radius: 50%;
+  border: 2px solid rgba(255, 170, 90, 0.35); background: rgba(20, 16, 12, 0.25);
+  pointer-events: none;
+}
+#touch-nub {
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border-radius: 50%; background: rgba(255, 170, 90, 0.5);
+}
+.tbtn {
+  position: fixed; border-radius: 50%; pointer-events: auto;
+  background: rgba(20, 16, 12, 0.45); border: 2px solid rgba(255, 170, 90, 0.45);
+  color: #ffb87a; font: 700 15px/1 sans-serif; letter-spacing: 0.06em;
+  display: flex; align-items: center; justify-content: center;
+  user-select: none; -webkit-user-select: none;
+}
+#tbtn-atk  { right: 24px;  bottom: 84px; width: 84px; height: 84px; }
+#tbtn-dash { right: 120px; bottom: 40px;  width: 62px; height: 62px; }
+#tbtn-use  { right: 34px;  bottom: 190px; width: 58px; height: 58px; }
+#tbtn-map  { right: 130px; bottom: 160px; width: 48px; height: 48px; font-size: 12px; }
+#rotate-hint {
+  display: none; position: fixed; inset: 0; z-index: 20;
+  background: #14100c; color: #ffb87a;
+  font: 600 18px/1.5 sans-serif; text-align: center;
+  align-items: center; justify-content: center;
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate-hint { display: flex; }
 }
